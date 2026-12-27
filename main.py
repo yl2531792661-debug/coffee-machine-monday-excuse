@@ -17,6 +17,7 @@ ENTRY = "I am not slow; I am staging a Monday protest until someone descales me,
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160, "entry must be 1 to 160 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "Monday protest" in ENTRY and "descales" in ENTRY, "excuse must keep the protest and the descale demand"
     assert "\n" not in ENTRY, "entry must be one line"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -28,4 +29,5 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Revision: entry re-read once for timing; the last beat stays.
+# Final note: it is not slowness, it is a Monday protest with three
+# demands - descale, beans, and respect over the kettle.
